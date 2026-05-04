@@ -10,7 +10,7 @@ class TaskController extends Controller
     public function index()
     {
         $tasks = Task::all();
-        return view('tasks.index', compact('tasks'));
+        return view('todos.index', compact('tasks'));
     }
 
     public function dashboard(){
@@ -28,7 +28,7 @@ class TaskController extends Controller
         $completedPercent = $total > 0 ? round(($completedCount / $total) * 100) : 0;
 
         // You MUST include 'tasks' in the compact function
-        return view('tasks.dashboard', compact(
+        return view('todos.dashboard', compact(
             'tasks', 'total', 'newCount', 'progressCount', 'completedCount', 
             'newPercent', 'progressPercent', 'completedPercent'
         ));
